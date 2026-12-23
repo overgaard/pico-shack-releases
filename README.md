@@ -100,6 +100,8 @@ authentication on HTTP/VNC; use it only on a trusted LAN.
 - **Web UI:** configuration page + remote-control page; live remote/VNC changes
   are RAM-only until Save to avoid HDMI drop-outs.
 
+![pi2whdmi](screenshots/pico2w-with-hdmi.jpg)
+
 ## Screenshots
 
 All screenshots are from the 1024x600 16-colour display mode:
