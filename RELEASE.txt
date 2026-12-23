@@ -1,0 +1,22 @@
+Pico-Shack 0.1.0
+Built: 2026-12-23T11:53:47Z
+Target: Raspberry Pi Pico 2 W (RP2350)
+File: pico-shack-0.1.0.uf2
+Size: 1969152 bytes
+SHA-256: d37885a6387a321c2cf85125e1900c1c9b4315011029683f0559158c6bbbf42e
+
+This is a binary-only release of Pico-Shack. Source code is not included.
+Copyright 2026 Jörgen Overgaard.
+
+Flashing:
+1. Hold BOOTSEL while connecting the Pico 2 W to USB (or use the UF2 bootloader).
+2. Drag pico-shack-0.1.0.uf2 onto the mounted RP2350 drive.
+3. The Pico reboots into the Pico-Shack splash screen.
+
+First boot / setup:
+- No Wi-Fi credentials or location are compiled into the release binary.
+- Join the pico-shack-setup access point and open http://192.168.4.1/
+  (or use the web page at the device IP once configured) to enter Wi-Fi,
+  callsign, QTH and optional MQTT settings.
+- See the release README/THIRD-PARTY-NOTICES in the distribution repository for
+  features, settings and third-party license attribution.
