@@ -1,16 +1,24 @@
-Pico-Shack 0.1.0
-Built: 2026-12-23T11:53:47Z
+Pico-Shack 0.1.1
+Built: 2026-12-23T14:52:22Z
 Target: Raspberry Pi Pico 2 W (RP2350)
-File: pico-shack-0.1.0.uf2
-Size: 1969152 bytes
-SHA-256: d37885a6387a321c2cf85125e1900c1c9b4315011029683f0559158c6bbbf42e
+File: pico-shack-0.1.1.uf2
+Size: 1967616 bytes
+SHA-256: 9541750b5ff46170ab3e01f962ddeb32bdb4cdedc2fc93af94f57da1132633ea
 
 This is a binary-only release of Pico-Shack. Source code is not included.
 Copyright 2026 Jörgen Overgaard.
 
+Changes in 0.1.1:
+- Fixed low-heap crashes/hangs when switching to the 3D globe and when
+  fetching Aurora or Space Weather data.
+- Replaced abort-on-OOM application allocations with checked allocations,
+  reduced persistent map overlay heap use, and added an HTTPS heap preflight.
+- Built with arduino-cli 1.6.0, arduino-pico core 6.5.0, pqt-gcc 5.0.0-9576866
+  (GCC 16.1.0).
+
 Flashing:
 1. Hold BOOTSEL while connecting the Pico 2 W to USB (or use the UF2 bootloader).
-2. Drag pico-shack-0.1.0.uf2 onto the mounted RP2350 drive.
+2. Drag pico-shack-0.1.1.uf2 onto the mounted RP2350 drive.
 3. The Pico reboots into the Pico-Shack splash screen.
 
 First boot / setup:

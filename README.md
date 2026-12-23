@@ -32,13 +32,15 @@ especially in the higher video modes.
 
 ## Download and flash
 
-Current release: **v0.1.0**
+Current release: **v0.1.1**
 
 | File | Description |
 |---|---|
-| [pico-shack-0.1.0.uf2](pico-shack-0.1.0.uf2) | Firmware image for Raspberry Pi Pico 2 W |
+| [pico-shack-0.1.1.uf2](pico-shack-0.1.1.uf2) | Firmware image for Raspberry Pi Pico 2 W |
 | [SHA256SUMS.txt](SHA256SUMS.txt) | SHA-256 checksum |
 | [RELEASE.txt](RELEASE.txt) | Release/build notes |
+
+v0.1.1 fixes low-heap crashes/hangs in the 3D globe, Aurora and Space Weather views and updates the build toolchain notes.
 
 Verify the download (Linux/macOS):
 
@@ -52,7 +54,7 @@ sha256sum -c SHA256SUMS.txt
 1. Disconnect the Pico 2 W.
 2. Hold the **BOOTSEL** button while connecting it to USB. It mounts as a drive
    named **RP2350**.
-3. Drag **`pico-shack-0.1.0.uf2`** onto the **RP2350** drive.
+3. Drag **`pico-shack-0.1.1.uf2`** onto the **RP2350** drive.
 4. The Pico reboots automatically into Pico-Shack.
 
 No programmer or Arduino installation is required. Flashing the firmware does
