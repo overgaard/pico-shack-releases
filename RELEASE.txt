@@ -1,24 +1,29 @@
-Pico-Shack 0.1.1
-Built: 2026-12-23T14:52:22Z
+Pico-Shack 0.1.2
+Built: 2026-12-25T09:18:48Z
 Target: Raspberry Pi Pico 2 W (RP2350)
-File: pico-shack-0.1.1.uf2
-Size: 1967616 bytes
-SHA-256: 9541750b5ff46170ab3e01f962ddeb32bdb4cdedc2fc93af94f57da1132633ea
+File: pico-shack-0.1.2.uf2
+Size: 1969664 bytes
+SHA-256: 0a90c9da9ca6beedaeb06568c6ee1781082c53afa5b761d9aeac2a322c1d2353
 
 This is a binary-only release of Pico-Shack. Source code is not included.
 Copyright 2026 Jörgen Overgaard.
 
-Changes in 0.1.1:
-- Fixed low-heap crashes/hangs when switching to the 3D globe and when
-  fetching Aurora or Space Weather data.
-- Replaced abort-on-OOM application allocations with checked allocations,
-  reduced persistent map overlay heap use, and added an HTTPS heap preflight.
+Changes in 0.1.2:
+- Added the insistent satellite in-range alert setting in the web UI:
+  off / once / insistent. Insistent plays the 3-note satellite chime 3 times
+  back-to-back, then at 15, 30, 45 and 60 s after rise while the satellite
+  remains above the horizon; it stops when the satellite sets or is cancelled.
+- Fixed Aurora view redrawing the whole globe/coastlines every 2 s; it now
+  uses the normal 60 s steady redraw interval (fetch/view changes still
+  redraw immediately).
+- Includes the v0.1.1 fixes for low-heap crashes/hangs in the 3D globe, Aurora
+  and Space Weather views and the toolchain notes.
 - Built with arduino-cli 1.6.0, arduino-pico core 6.5.0, pqt-gcc 5.0.0-9576866
   (GCC 16.1.0).
 
 Flashing:
 1. Hold BOOTSEL while connecting the Pico 2 W to USB (or use the UF2 bootloader).
-2. Drag pico-shack-0.1.1.uf2 onto the mounted RP2350 drive.
+2. Drag pico-shack-0.1.2.uf2 onto the mounted RP2350 drive.
 3. The Pico reboots into the Pico-Shack splash screen.
 
 First boot / setup:

@@ -32,15 +32,15 @@ especially in the higher video modes.
 
 ## Download and flash
 
-Current release: **v0.1.1**
+Current release: **v0.1.2**
 
 | File | Description |
 |---|---|
-| [pico-shack-0.1.1.uf2](pico-shack-0.1.1.uf2) | Firmware image for Raspberry Pi Pico 2 W |
+| [pico-shack-0.1.2.uf2](pico-shack-0.1.2.uf2) | Firmware image for Raspberry Pi Pico 2 W |
 | [SHA256SUMS.txt](SHA256SUMS.txt) | SHA-256 checksum |
 | [RELEASE.txt](RELEASE.txt) | Release/build notes |
 
-v0.1.1 fixes low-heap crashes/hangs in the 3D globe, Aurora and Space Weather views and updates the build toolchain notes.
+v0.1.2 adds the insistent satellite in-range alert (off / once / insistent in the web UI: 3 chimes, then every 15 s for the first minute while in range) and reduces Aurora view redraws to every 60 s. It includes the v0.1.1 low-heap crash/hang fixes for the 3D globe, Aurora and Space Weather views and the build toolchain notes.
 
 Verify the download (Linux/macOS):
 
@@ -54,7 +54,7 @@ sha256sum -c SHA256SUMS.txt
 1. Disconnect the Pico 2 W.
 2. Hold the **BOOTSEL** button while connecting it to USB. It mounts as a drive
    named **RP2350**.
-3. Drag **`pico-shack-0.1.1.uf2`** onto the **RP2350** drive.
+3. Drag **`pico-shack-0.1.2.uf2`** onto the **RP2350** drive.
 4. The Pico reboots automatically into Pico-Shack.
 
 No programmer or Arduino installation is required. Flashing the firmware does
@@ -94,8 +94,9 @@ authentication on HTTP/VNC; use it only on a trusted LAN.
   rate/Doppler, per-satellite frequencies.
 - **Video output:** RP2350 HSTX HDMI/DVI, runtime-selectable display modes from
   640x480 up to 1920x1080 with dithering; VNC (RFB, port 5900) runs alongside.
-- **HDMI audio:** 48 kHz stereo output; test tone, 3-note satellite rise alert,
-  baked/uploaded PCM WAV playback, and Morse code notification alerts (700 Hz;
+- **HDMI audio:** 48 kHz stereo output; test tone, 3-note satellite in-range alert
+  (off / once / insistent: 3 chimes, then every 15 s for the first minute while
+  in range), baked/uploaded PCM WAV playback, and Morse code notification alerts (700 Hz;
   SMS alert `... -- ...` at 20 WPM, message text at 40 WPM; configurable).
 - **MQTT:** plain LAN MQTT (port 1883, no TLS) notifications shown as boxes or
   glyphs on every view, plus satellite status telemetry and rise/set events.
@@ -140,7 +141,8 @@ Open `http://<pico-ip>/` to configure:
   slideshow views/interval, globe center/zoom, Doppler frequency
 - Satellite data URL, tracked/active satellites, footprint/info/ground-track
   behaviour
-- HDMI audio on/off, volume, satellite rise alert, WAV upload and sample path,
+- HDMI audio on/off, volume, satellite in-range alert mode (off/once/insistent),
+  WAV upload and sample path,
   Morse notification text/alert options
 - MQTT broker host/port/user/password, subscribe topic, publish topics, status
   telemetry interval and event publishing
